@@ -9,6 +9,7 @@
 **Team:** TODO (names and GitHub usernames)
 **Board:** Digilent Nexys A7-100T (`xc7a100tcsg324-1`)
 **Language:** SystemVerilog
+**Design:** [`nexys-a7/`](nexys-a7/) (top module `slot_top`)
 
 ![Project photo](images/TODO-hero-photo.jpg)
 
@@ -41,25 +42,23 @@ stateDiagram-v2
 
 ## 2. Inputs and outputs *(10 pts)*
 
-These are the ports in [`constraints/nexys_a7_100t.xdc`](constraints/nexys_a7_100t.xdc). Remove any rows your final top level doesn't use, then fill in the Purpose column.
+These are the ports of [`nexys-a7/slot_top.sv`](nexys-a7/slot_top.sv), pinned in [`nexys-a7/slot_machine.xdc`](nexys-a7/slot_machine.xdc). Pins are listed from bit 0 up. Fill in the Purpose column.
 
 | Port | Dir | Nexys A7 pin(s) | Board part | Purpose in our design |
 | --- | --- | --- | --- | --- |
 | `CLK100MHZ` | in | E3 | 100 MHz oscillator | TODO |
-| `CPU_RESETN` | in | C12 | CPU RESET button (active low) | TODO |
-| `BTNC` | in | N17 | Center button | TODO |
-| `BTNU` | in | M18 | Up button | TODO |
 | `BTND` | in | P18 | Down button | TODO |
-| `BTNL` | in | P17 | Left button | TODO |
 | `BTNR` | in | M17 | Right button | TODO |
+| `SW[1:0]` | in | J15, L16 | Slide switches SW0–SW1 | TODO |
+| `SEG[6:0]` | out | T10, R10, K16, K13, P15, T11, L18 | 7-segment segments CA–CG (active low) | TODO |
+| `DP` | out | H15 | 7-segment decimal point (active low) | TODO |
+| `AN[7:0]` | out | J17, J18, T9, J14, P14, T14, K2, U13 | 7-segment digit enables (active low) | TODO |
+| `LED[15:0]` | out | H17, K15, J13, N14, R18, V17, U17, U16, V16, T15, U14, T16, V15, V14, V12, V11 | User LEDs LD0–LD15 | TODO |
 | `VGA_R[3:0]` | out | A3, B4, C5, A4 | VGA red | TODO |
 | `VGA_G[3:0]` | out | C6, A5, B6, A6 | VGA green | TODO |
 | `VGA_B[3:0]` | out | B7, C7, D7, D8 | VGA blue | TODO |
 | `VGA_HS` | out | B11 | VGA horizontal sync | TODO |
 | `VGA_VS` | out | B12 | VGA vertical sync | TODO |
-| `CA`–`CG`, `DP` | out | T10, R10, K16, K13, P15, T11, L18, H15 | 7-segment segments (active low) | TODO |
-| `AN[7:0]` | out | J17, J18, T9, J14, P14, T14, K2, U13 | 7-segment digit enables (active low) | TODO |
-| `LED[15:0]` | out | H17 … V11 | User LEDs | TODO |
 
 ### Ports added compared with the starter code
 
@@ -81,11 +80,11 @@ TODO: List the inputs and outputs you added, such as VGA and new buttons. For ea
 TODO: Write the steps you actually followed. Include:
 
 1. Creating the project for part `xc7a100tcsg324-1`
-2. Which source files to add, and which module is the top level
-3. Adding `constraints/nexys_a7_100t.xdc`
+2. Adding the eight `.sv` files in `nexys-a7/` as design sources, with `slot_top` as the top module. Don't add `starter_code/` or `sv/`: they reuse the same module names.
+3. Adding `nexys-a7/slot_machine.xdc` as the constraints file
 4. Running synthesis and implementation, and generating the bitstream
 5. Programming the board with Hardware Manager, and connecting the monitor
-6. How to run your testbenches, if you include them
+6. Running the testbench `nexys-a7/sim/slot_tb.sv`
 
 ## 4. Images and video *(10 pts)*
 
@@ -95,7 +94,7 @@ TODO: Add photos and a short video of the game running on the board. Put files i
 
 ## 5. Modifications *(15 pts)*
 
-**Starting point:** [Ryan Yeo's FPGA-Slot-Machine](https://github.com/ryandc-yeo/FPGA-Slot-Machine). It's Verilog for the Basys 3, with four reels on the 4-digit 7-segment display and one score counter. An unmodified copy is in [`starter_code/`](starter_code/). Everything outside that folder is ours.
+**Starting point:** [Ryan Yeo's FPGA-Slot-Machine](https://github.com/ryandc-yeo/FPGA-Slot-Machine). It's Verilog for the Basys 3, with four reels on the 4-digit 7-segment display and one score counter. An unmodified copy is in [`starter_code/`](starter_code/). Our design is in [`nexys-a7/`](nexys-a7/).
 
 TODO: Describe what you changed and added. Cover bugs you fixed in the starter code, new features, and modules you rewrote. A table can help:
 
@@ -125,10 +124,12 @@ TODO
 ## 7. Credits and AI use
 
 - **Starter code:** Ryan Yeo, [FPGA-Slot-Machine](https://github.com/ryandc-yeo/FPGA-Slot-Machine). See [`starter_code/README.md`](starter_code/README.md).
-- **Pin constraints:** Adapted from Digilent's [Nexys-A7-100T-Master.xdc](https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc).
+- **Pin constraints:** Pin assignments in `nexys-a7/slot_machine.xdc` come from Digilent's [Nexys-A7-100T-Master.xdc](https://github.com/Digilent/digilent-xdc/blob/master/Nexys-A7-100T-Master.xdc).
 - **Generative AI:** We used Claude (Anthropic) on 2026-12-10 to:
   - review the starter code for bugs, checking the findings with Icarus Verilog and Yosys
-  - trim Digilent's master `.xdc` into `constraints/nexys_a7_100t.xdc`
+  - simulate the `nexys-a7/` and `sv/` designs, render their VGA output, synthesize them with Yosys, and check `nexys-a7/slot_machine.xdc` against Digilent's master file
   - lay out this README's section structure and the `starter_code/README.md` credit note
 
-  Claude did not write our design. TODO: List any later AI use (date, tool, what it was used for).
+  Claude did not write the `nexys-a7/` or `sv/` design code.
+
+  TODO: `nexys-a7/README.md` calls that folder an "AI-assisted reference prototype". Say here which tool generated it, when, and what your team changed afterwards. Also list any later AI use.
